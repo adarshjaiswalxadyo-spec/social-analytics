@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Analytics Pro - Real-time Social Media Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="url(#gradient)" stroke-width="2"/>
+                    <path d="M12 12L20 20M20 12L12 20" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Social Analytics Pro</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+                <a href="#reports" class="nav-link" data-section="reports">Reports</a>
+                <a href="#settings" class="nav-link" data-section="settings">Settings</a>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 2v2m0 12v2m8-10h-2M4 10H2m15.364 5.364l-1.414-1.414M5.05 5.05L3.636 3.636m11.314 11.314l1.414 1.414M5.05 14.95l1.414 1.414M12 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </button>
+                <button class="refresh-btn" id="refreshBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 3a5 5 0 100 10 5 5 0 000-10zm0 1a4 4 0 110 8 4 4 0 010-8z"/>
+                        <path d="M8 1v3l2 2"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Platforms</h3>
+            <div class="platform-filters">
+                <label class="platform-filter">
+                    <input type="checkbox" value="instagram" checked>
+                    <span class="platform-icon">📷</span>
+                    Instagram
+                </label>
+                <label class="platform-filter">
+                    <input type="checkbox" value="twitter" checked>
+                    <span class="platform-icon">🐦</span>
+                    Twitter
+                </label>
+                <label class="platform-filter">
+                    <input type="checkbox" value="facebook" checked>
+                    <span class="platform-icon">📘</span>
+                    Facebook
+                </label>
+                <label class="platform-filter">
+                    <input type="checkbox" value="tiktok" checked>
+                    <span class="platform-icon">🎵</span>
+                    TikTok
+                </label>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1>Analytics Dashboard</h1>
+                    <p class="section-subtitle">Real-time social media performance metrics</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card" data-metric="followers">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-title">Followers</h3>
+                            <div class="metric-value" data-value="45234">0</div>
+                            <div class="metric-change positive">+12.5%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" data-metric="engagement">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-title">Engagement</h3>
+                            <div class="metric-value" data-value="8947">0</div>
+                            <div class="metric-change positive">+8.3%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" data-metric="reach">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-title">Reach</h3>
+                            <div class="metric-value" data-value="128456">0</div>
+                            <div class="metric-change positive">+15.7%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" data-metric="likes">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.85-1.26l3.03-7.08c.09-.23.12-.47.12-.66v-2z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-title">Likes</h3>
+                            <div class="metric-value" data-value="67823">0</div>
+                            <div class="metric-change positive">+22.1%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" data-metric="comments">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-title">Comments</h3>
+                            <div class="metric-value" data-value="12456">0</div>
+                            <div class="metric-change positive">+18.9%</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" data-metric="shares">
+                        <div class="metric-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                            </svg>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-title">Shares</h3>
+                            <div class="metric-value" data-value="8934">0</div>
+                            <div class="metric-change positive">+7.4%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Followers Growth</h3>
+                            <select class="time-range" id="followersTimeRange">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <canvas id="followersChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Engagement Rate</h3>
+                            <select class="time-range" id="engagementTimeRange">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Platform Distribution</h3>
+                        </div>
+                        <canvas id="platformChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Content Performance</h3>
+                        </div>
+                        <canvas id="contentChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h1>Reports</h1>
+                    <p class="section-subtitle">Detailed analytics and exportable reports</p>
+                </div>
+
+                <div class="reports-actions">
+                    <button class="btn btn-primary" id="exportCSV">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 10v4H2v-4H0v4a2 2 0 002 2h12a2 2 0 002-2v-4h-2zm-3 1l-3 3-3-3h2V2h2v9h2z"/>
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button class="btn btn-secondary" id="exportPDF">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M14 2H6L2 6v8a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2zm0 12H4V8h10v6z"/>
+                        </svg>
+                        Export PDF
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="reportsTable">
+                        <thead>
+                            <tr>
+                                <th data-sort="date">Date ↕</th>
+                                <th data-sort="platform">Platform ↕</th>
+                                <th data-sort="followers">Followers ↕</th>
+                                <th data-sort="engagement">Engagement ↕</th>
+                                <th data-sort="reach">Reach ↕</th>
+                                <th data-sort="likes">Likes ↕</th>
+                                <th data-sort="comments">Comments ↕</th>
+                                <th data-sort="shares">Shares ↕</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h1>Settings</h1>
+                    <p class="section-subtitle">Customize your dashboard experience</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3>Display Preferences</h3>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="autoRefresh" checked>
+                                <span class="slider"></span>
+                                Auto-refresh data
+                            </label>
+                            <select id="refreshInterval" class="setting-select">
+                                <option value="5">Every 5 seconds</option>
+                                <option value="10" selected>Every 10 seconds</option>
+                                <option value="30">Every 30 seconds</option>
+                                <option value="60">Every minute</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="animations" checked>
+                                <span class="slider"></span>
+                                Enable animations
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="particles" checked>
+                                <span class="slider"></span>
+                                Background particles
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>Data Preferences</h3>
+                        <div class="setting-item">
+                            <label>Default time range</label>
+                            <select id="defaultTimeRange" class="setting-select">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Chart type</label>
+                            <select id="defaultChartType" class="setting-select">
+                                <option value="line">Line Chart</option>
+                                <option value="bar">Bar Chart</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>Export Settings</h3>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="includeTimestamps" checked>
+                                <span class="slider"></span>
+                                Include timestamps
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label class="toggle">
+                                <input type="checkbox" id="includeCharts" checked>
+                                <span class="slider"></span>
+                                Include charts in exports
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn btn-primary" id="saveSettings">Save Settings</button>
+                    <button class="btn btn-secondary" id="resetSettings">Reset to Default</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Social Analytics Pro. Built with ❤️ for social media professionals.</p>
+            <div class="footer-links">
+                <a href="#">Documentation</a>
+                <a href="#">API</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
